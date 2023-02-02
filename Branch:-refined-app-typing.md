@@ -1,3 +1,5 @@
+`to-revisit/refined-app-typing`
+
 I implemented a refined App typing rule that checks if the LHS's type is already know to be a function, in order to directly constrain the argument and reuse the result type in this case. I even handle the case where the LHS is a splittable polymorphic function that can be distributed.
 
 The idea was that it would allow avoiding the creation of "function result" type variables, which always seems like a win. The specific case I was looking at was how `def Nil = Nil{}` stupidly inferred type `forall 'a {'a :> #Nil}. 'a`, which led to pointless constraint handling in the presence of FCP.
